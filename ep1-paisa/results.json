@@ -1,0 +1,47 @@
+{
+ "run_date": "2026-11-28",
+ "config": {
+  "port": 8701,
+  "start_balance": 1000,
+  "amount": 300,
+  "first_timeout": 0.5,
+  "retry_timeout": 3.0,
+  "reply_delay": 1.5
+ },
+ "plain": {
+  "balance_before": 1000,
+  "balance_after": 400,
+  "ledger_rows": 2,
+  "requests": 2,
+  "retry_status": 200,
+  "retry_seconds": 1.51
+ },
+ "ledger_text_plain": [
+  "1 | alice -> shop | 300 | key=-",
+  "2 | alice -> shop | 300 | key=-"
+ ],
+ "key": {
+  "balance_before": 1000,
+  "balance_after": 700,
+  "ledger_rows": 1,
+  "requests": 2,
+  "replayed_header": "true",
+  "idempotency_key": "bdd640fb",
+  "retry_status": 200,
+  "retry_seconds": 0.0
+ },
+ "ledger_text_key": [
+  "1 | alice -> shop | 300 | key=bdd640fb"
+ ],
+ "double_tap": {
+  "requests": 2,
+  "ledger_rows": 1,
+  "balance_after": 700,
+  "replayed": [
+   "false",
+   "true"
+  ]
+ },
+ "same_key_other_amount_status": 422,
+ "wall_seconds": 9.52
+}

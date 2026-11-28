@@ -1,0 +1,32 @@
+$ python3 demo.py
+toy wallet on 127.0.0.1:8701, reply delay 1.5s after the money moves
+
+RUN 1: no key   alice=1000
+POST /pay amount=300  (timeout 0.5s)
+  -> timeout after 0.5s, no reply
+retry POST /pay amount=300  (timeout 3.0s)
+  -> 200 {"status": "paid", "ledger_id": 2, "balance": 400}  (1.51s)
+requests received: 2
+alice: 1000 -> 400
+ledger rows: 2
+  1 | alice -> shop | 300 | key=-
+  2 | alice -> shop | 300 | key=-
+
+RUN 2: with key   alice=1000
+POST /pay amount=300  Idempotency-Key: bdd640fb  (timeout 0.5s)
+  -> timeout after 0.5s, no reply
+retry POST /pay amount=300  Idempotency-Key: bdd640fb  (timeout 3.0s)
+  -> 200 {"status": "paid", "ledger_id": 1, "balance": 700}  (0.00s)  X-Replayed: true
+requests received: 2
+alice: 1000 -> 700
+ledger rows: 1
+  1 | alice -> shop | 300 | key=bdd640fb
+
+RUN 3: double tap, same key, two requests at once
+replies: 200 X-Replayed: false, 200 X-Replayed: true
+alice: 1000 -> 700
+ledger rows: 1
+
+RUN 4: same key, different amount -> 422 {"error": "same key, different request"}
+
+done in 9.5s
