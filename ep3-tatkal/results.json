@@ -1,0 +1,48 @@
+{
+ "date": "2026-12-01",
+ "config": {
+  "seats": 10,
+  "clients": 100,
+  "max_inside": 8,
+  "pause_s": 0.002
+ },
+ "nolock": {
+  "bookings": 100,
+  "left_after": 6,
+  "status_counts": {
+   "200": 100
+  },
+  "wall_s": 2.542,
+  "req_per_s": 39,
+  "conn_retries": 0
+ },
+ "lock": {
+  "bookings": 10,
+  "left_after": 0,
+  "status_counts": {
+   "200": 10,
+   "409": 90
+  },
+  "wall_s": 0.392,
+  "req_per_s": 255,
+  "conn_retries": 0
+ },
+ "gate": {
+  "bookings": 10,
+  "left_after": 0,
+  "status_counts": {
+   "200": 10,
+   "409": 3,
+   "429": 87
+  },
+  "wall_s": 0.147,
+  "req_per_s": 682,
+  "conn_retries": 0
+ },
+ "checks": {
+  "nolock oversold (bookings > seats)": true,
+  "lock sold exactly the seats": true,
+  "gate sold exactly the seats": true,
+  "gate told some to wait (429 > 0)": true
+ }
+}

@@ -1,0 +1,23 @@
+$ python3 demo.py
+toy booking server · 127.0.0.1 · python 3.14.4 · sqlite 3.46.1 · 2026-12-01
+10 seats · 100 fake users · all send POST /book at the same moment
+
+RUN 1 · BINA LOCK (check, then update)
+  tickets sold: 100   seats: 10   'left' in db after: 6
+  replies: 200 x100
+  2.542 s for 100 requests = 39 req/s   connection retries: 0
+
+RUN 2 · LOCK (one at a time changes the seat count)
+  tickets sold: 10   seats: 10   'left' in db after: 0
+  replies: 200 x10  409 x90
+  0.392 s for 100 requests = 255 req/s   connection retries: 0
+
+RUN 3 · LINE (lock + max 8 inside, rest 429 + Retry-After: 1)
+  tickets sold: 10   seats: 10   'left' in db after: 0
+  replies: 200 x10  409 x3  429 x87
+  0.147 s for 100 requests = 682 req/s   connection retries: 0
+
+check: nolock oversold (bookings > seats)   ok
+check: lock sold exactly the seats          ok
+check: gate sold exactly the seats          ok
+check: gate told some to wait (429 > 0)     ok
