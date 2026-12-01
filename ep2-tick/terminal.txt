@@ -1,0 +1,30 @@
+toy chat server on 127.0.0.1:8702 · python 3.14.4 · sqlite 3.46.1
+
+RUN 1 · store and forward · bob offline for 4.0 s
+t= 0.01  msg1 SENT      (1 tick)
+t= 0.51  msg2 reaches the server, ack lost on the way back (simulated)
+t= 0.82  alice retries msg2, same client_id a-2
+t= 0.82  server: duplicate a-2 -> same msg2, no new row · rows: 2
+t= 0.82  msg2 SENT      (1 tick, ack of the retry)
+t= 2.00  bob offline: 2 messages waiting on the server, still SENT
+t= 4.00  bob online -> GET /inbox: 2 messages [1, 2]
+t= 4.00  msg1 DELIVERED (2 ticks)
+t= 4.00  msg2 DELIVERED (2 ticks)
+t= 5.01  bob opens the chat -> POST /read [1, 2]
+t= 5.01  msg1 READ      (blue)
+t= 5.01  msg2 READ      (blue)
+
+msg  sent   delivered  read
+1     0.01       4.00   5.01
+2     0.51       4.00   5.01
+order kept: True · rows: 2 · duplicates: 1
+
+RUN 2 · no line (QUEUE=False) · bob offline for 1.5 s
+t= 0.01  alice -> server: msg stored: False (bob not online)
+t= 1.51  bob online -> GET /inbox: 0 messages
+message lost: 1
+
+RUN 3 · same retry, without client_id
+send -> msg1, retry -> msg2 · rows: 2 (bob would see it twice)
+
+all checks passed

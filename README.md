@@ -10,6 +10,7 @@ Code chhota rakha hai, standard library jahan ho sake, aur har demo ek command s
 | Ep | Folder | Topic |
 |----|--------|-------|
 | 1 | [ep1-paisa](ep1-paisa/) | Same payment do baar bheji: bina idempotency key ke do baar katta hai, key ke saath ek baar |
+| 2 | [ep2-tick](ep2-tick/) | Message ke ticks: receiver offline ho toh server message rakhta hai, retry mein dusri row nahi banti, queue na ho toh message kho jaata hai |
 
 Aur episodes aa rahe hain.
 

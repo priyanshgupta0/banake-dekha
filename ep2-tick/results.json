@@ -1,0 +1,73 @@
+{
+ "run_date": "2026-12-01",
+ "config": {
+  "port": 8702,
+  "offline_seconds": 4.0,
+  "read_delay": 1.0,
+  "msg2_after": 0.5,
+  "ack_wait": 0.3,
+  "poll_every": 0.25,
+  "noqueue_offline": 1.5,
+  "online_window": 1.0
+ },
+ "msg1": {
+  "t_sent": 0.01,
+  "t_delivered": 4.0,
+  "t_read": 5.01
+ },
+ "msg2": {
+  "t_sent": 0.51,
+  "t_delivered": 4.0,
+  "t_read": 5.01
+ },
+ "state_log": [
+  {
+   "t": 0.01,
+   "id": 1,
+   "state": "sent"
+  },
+  {
+   "t": 0.51,
+   "id": 2,
+   "state": "sent"
+  },
+  {
+   "t": 4.0,
+   "id": 1,
+   "state": "delivered"
+  },
+  {
+   "t": 4.0,
+   "id": 2,
+   "state": "delivered"
+  },
+  {
+   "t": 5.01,
+   "id": 1,
+   "state": "read"
+  },
+  {
+   "t": 5.01,
+   "id": 2,
+   "state": "read"
+  }
+ ],
+ "order_kept": true,
+ "queued_during_offline": 2,
+ "rows": 2,
+ "duplicates_caught": 1,
+ "send_calls": 3,
+ "status_polls": 40,
+ "no_queue": {
+  "stored": false,
+  "bob_got": 0,
+  "lost": 1
+ },
+ "retry_without_id": {
+  "rows": 2,
+  "ids": [
+   1,
+   2
+  ]
+ }
+}
