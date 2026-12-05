@@ -1,0 +1,23 @@
+$ SCALE=1 python3 demo.py
+toy rider server · 127.0.0.1 · python 3.9.6 · 2026-12-05
+simulated ride: 120 s, 36 location fixes (only when the rider moves; stopped 50-65 s), clock x1
+
+RUN 1 · POLLING, har 1 s poocho
+  requests: 121   updates seen: 36 of 36   nothing new: 85   missed fixes: 0
+  bytes: 9075 sent + 24198 received = 33273
+  dot late by: 0.43 s on average, 0.98 s at worst
+
+RUN 2 · POLLING, har 3 s poocho
+  requests: 41   updates seen: 32 of 36   nothing new: 9   missed fixes: 4
+  bytes: 3075 sent + 8203 received = 11278
+  dot late by: 1.30 s on average, 2.96 s at worst
+
+RUN 3 · PUSH (server-sent events, one connection)
+  requests: 1   updates seen: 36 of 36   nothing new: 0   missed fixes: 0
+  bytes: 100 sent + 2503 received = 2603
+  dot late by: 0.00 s on average, 0.00 s at worst
+
+check: fast polling asked for nothing new   ok
+check: slow polling: dot later than push    ok
+check: push used one request                ok
+check: push delivered every fix             ok

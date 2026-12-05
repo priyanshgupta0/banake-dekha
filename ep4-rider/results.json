@@ -1,0 +1,62 @@
+{
+ "date": "2026-12-05",
+ "config": {
+  "ride_seconds": 120,
+  "fixes": 36,
+  "fix_gap_s": [
+   2.0,
+   4.0
+  ],
+  "stop_s": [
+   50.0,
+   65.0
+  ],
+  "scale": 1.0,
+  "seed": 4
+ },
+ "poll_1s": {
+  "requests": 121,
+  "events": 0,
+  "updates_seen": 36,
+  "fixes_missed": 0,
+  "unchanged": 85,
+  "request_bytes": 9075,
+  "response_bytes": 24198,
+  "total_bytes": 33273,
+  "delay_mean_s": 0.432,
+  "delay_max_s": 0.981,
+  "wall_s": 120.43
+ },
+ "poll_3s": {
+  "requests": 41,
+  "events": 0,
+  "updates_seen": 32,
+  "fixes_missed": 4,
+  "unchanged": 9,
+  "request_bytes": 3075,
+  "response_bytes": 8203,
+  "total_bytes": 11278,
+  "delay_mean_s": 1.301,
+  "delay_max_s": 2.963,
+  "wall_s": 120.42
+ },
+ "push": {
+  "requests": 1,
+  "events": 36,
+  "updates_seen": 36,
+  "fixes_missed": 0,
+  "unchanged": 0,
+  "request_bytes": 100,
+  "response_bytes": 2503,
+  "total_bytes": 2603,
+  "delay_mean_s": 0.0,
+  "delay_max_s": 0.0,
+  "wall_s": 120.44
+ },
+ "checks": {
+  "fast polling asked for nothing new": true,
+  "slow polling: dot later than push": true,
+  "push used one request": true,
+  "push delivered every fix": true
+ }
+}
