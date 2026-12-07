@@ -1,0 +1,102 @@
+{
+ "date": "2026-12-07",
+ "rows": 1000000,
+ "page_size": 20,
+ "pages": [
+  1,
+  1000,
+  5000,
+  25000,
+  50000
+ ],
+ "reps": 30,
+ "warmup": 3,
+ "sqlite": "3.54.0",
+ "python": "3.9.6",
+ "machine": "arm64",
+ "db_mb": 84.2,
+ "make_s": 0.42,
+ "quick": false,
+ "offset": {
+  "1": {
+   "median_ms": 0.01,
+   "min_ms": 0.01
+  },
+  "1000": {
+   "median_ms": 0.201,
+   "min_ms": 0.2
+  },
+  "5000": {
+   "median_ms": 0.999,
+   "min_ms": 0.987
+  },
+  "25000": {
+   "median_ms": 5.718,
+   "min_ms": 5.644
+  },
+  "50000": {
+   "median_ms": 11.559,
+   "min_ms": 11.484
+  }
+ },
+ "cursor": {
+  "1": {
+   "median_ms": 0.011,
+   "min_ms": 0.011
+  },
+  "1000": {
+   "median_ms": 0.013,
+   "min_ms": 0.012
+  },
+  "5000": {
+   "median_ms": 0.013,
+   "min_ms": 0.012
+  },
+  "25000": {
+   "median_ms": 0.012,
+   "min_ms": 0.012
+  },
+  "50000": {
+   "median_ms": 0.013,
+   "min_ms": 0.012
+  }
+ },
+ "ratio": {
+  "1": 0.9,
+  "1000": 15.5,
+  "5000": 76.8,
+  "25000": 476.5,
+  "50000": 889.2
+ },
+ "pages_equal": {
+  "1": true,
+  "1000": true,
+  "5000": true,
+  "25000": true,
+  "50000": true
+ },
+ "plan_offset": "SCAN posts USING INDEX idx_feed",
+ "plan_cursor": "SEARCH posts USING INDEX idx_feed (created_at<?)",
+ "walk": {
+  "to_page": 50000,
+  "queries": 50000,
+  "median_ms": 678.3,
+  "same_rows_as_offset": true
+ },
+ "new_posts": {
+  "inserted": 3,
+  "page": 25000,
+  "repeats_offset": 3,
+  "repeats_cursor": 0,
+  "cursor_page_is_true_next": true,
+  "rolled_back": true
+ },
+ "checks": {
+  "both ways return the same posts": true,
+  "offset: deep page slower than page 1": true,
+  "deep page: offset > 3x cursor": true,
+  "cursor: deep page < 3x its page 1": true,
+  "new posts: cursor repeats nothing": true,
+  "database unchanged after the check": true
+ }
+}

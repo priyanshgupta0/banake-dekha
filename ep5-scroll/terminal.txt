@@ -1,0 +1,32 @@
+$ python3 demo.py
+toy feed · SQLite 3.54.0 · python 3.9.6 · 2026-12-07
+posts: 1,000,000 in one table   file: 84 MB   made in 0.42 s
+page = 20 posts, newest first   timed runs per page: 30 (after 3 warm-up)
+
+RUN 1 · OFFSET (skip, then take 20)
+  page       1   skips         0 posts   median   0.010 ms   fastest   0.010 ms
+  page   1,000   skips    19,980 posts   median   0.201 ms   fastest   0.200 ms
+  page   5,000   skips    99,980 posts   median   0.999 ms   fastest   0.987 ms
+  page  25,000   skips   499,980 posts   median     5.7 ms   fastest     5.6 ms
+  page  50,000   skips   999,980 posts   median    11.6 ms   fastest    11.5 ms
+
+RUN 2 · CURSOR (start after the last post seen)
+  page       1   skips         0 posts   median   0.011 ms   fastest   0.011 ms
+  page   1,000   skips         0 posts   median   0.013 ms   fastest   0.012 ms
+  page   5,000   skips         0 posts   median   0.013 ms   fastest   0.012 ms
+  page  25,000   skips         0 posts   median   0.012 ms   fastest   0.012 ms
+  page  50,000   skips         0 posts   median   0.013 ms   fastest   0.012 ms
+
+last page 50,000: OFFSET takes 889.2x the cursor's time (median 11.6 ms vs 0.013 ms)
+plan OFFSET: SCAN posts USING INDEX idx_feed
+plan CURSOR: SEARCH posts USING INDEX idx_feed (created_at<?)
+
+LIMIT · cursor cannot jump to page 50,000: walked 50,000 pages one by one = 50,000 queries, 678.3 ms (median of 3)
+new posts: 3 arrive after page 25,000 is shown -> next page repeats 3 posts with OFFSET, 0 with the cursor
+
+check: both ways return the same posts        ok
+check: offset: deep page slower than page 1   ok
+check: deep page: offset > 3x cursor          ok
+check: cursor: deep page < 3x its page 1      ok
+check: new posts: cursor repeats nothing      ok
+check: database unchanged after the check     ok
